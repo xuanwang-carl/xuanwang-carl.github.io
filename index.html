@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Xuan Wang | Penn State</title>
 <meta name="description" content="Xuan Wang is a Ph.D. candidate in Electrical Engineering at Penn State, working on stochastic network optimization, synchronized systems, IoT, and XR.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f5f6f7">
 <link rel="stylesheet" href="academic.css">
 <link rel="stylesheet" href="publication-visual.css">
 
@@ -38,6 +38,104 @@
   .bio-photo { width: 120px; }
 }
 </style>
+
+<style id="editorial-style">
+:root {
+  --ink: #202a34;
+  --muted: #475661;
+  --link: #2d5576;
+  --line: #dce2e7;
+  --surface: #f5f6f7;
+  --paper: #fff;
+  --figure-mat: #f8f9fa;
+}
+body { background: var(--surface); font-family: system-ui, "Segoe UI", sans-serif; }
+main, footer { max-width: 1160px; }
+.intro {
+  grid-template-columns: 142px minmax(0,1fr);
+  column-gap: 30px;
+  align-items: center;
+  padding-top: 36px;
+  padding-bottom: 30px;
+}
+.intro-heading { align-items: baseline; margin-bottom: 11px; }
+.intro-heading h1 { font-family: Georgia, serif; font-size: clamp(2rem,3.6vw,2.7rem); letter-spacing: -.038em; line-height: 1.1; }
+.bio-photo { width: 142px; border: 4px solid white; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); }
+.intro-text { max-width: 70ch; line-height: 1.62; }
+.intro-nav { margin-top: 11px; gap: 2px 20px; }
+.intro-nav a { color: var(--link); font-weight: 600; }
+.section { gap: 13px; padding-block: 23px; }
+.section > h2 { margin: 0; font-size: 1.375rem; letter-spacing: -.018em; line-height: 1.25; }
+#research .research-themes {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px 28px;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+#research .research-themes li { margin: 0; border-inline-start: 2px solid #c5d2de; padding-inline-start: 12px; }
+#research .research-themes strong { display: block; margin-bottom: 3px; color: var(--ink); }
+#research .research-themes p { color: var(--muted); }
+#news .news-item { margin-block: 1px 2px; }
+#news .news-item a { text-underline-offset: 3px; }
+#publications .section-note { margin-bottom: 10px; }
+#publications .publication-category + .publication-category { margin-top: 22px; }
+#publications .publication-category > h3 { font-size: .9375rem; font-weight: 650; color: #3c5264; margin-bottom: 9px; }
+#publications .publication-groups { gap: 9px; }
+#publications .publication-group {
+  grid-template-columns: clamp(150px,19vw,212px) minmax(0,1fr);
+  align-items: center;
+  gap: 18px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  padding: 11px 16px;
+}
+#publications .publication-group:focus-within { border-color: #8fa7ba; }
+#publications .publication-group > .publication-figure {
+  display: grid;
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+  aspect-ratio: 3 / 2;
+  background: var(--figure-mat);
+  border: 1px solid #e6eaee;
+  padding: 5px;
+  border-radius: 3px;
+}
+#publications .publication-figure a { display: grid; place-items: center; min-height: 0; min-width: 0; }
+#publications .publication-figure img {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  background: transparent;
+}
+#publications .publication-group .publication { margin: 0; }
+#publications .publication + .publication { margin-top: 10px; padding-top: 10px; border-top: 1px solid #e7ebee; }
+#publications .paper-context { color: var(--muted); }
+#projects .project-grid { gap: 16px; }
+#projects .project-grid h3 { font-size: 1rem; }
+footer { border-color: var(--line); }
+@media screen and (max-width: 760px) {
+  .intro { column-gap: 22px; }
+  #research .research-themes { column-gap: 16px; }
+}
+@media screen and (max-width: 600px) {
+  .intro { grid-template-columns: minmax(0,1fr); gap: 14px; padding-top: 23px; padding-bottom: 20px; }
+  .bio-photo { width: 110px; }
+  .intro-heading { margin-bottom: 8px; }
+  .intro-nav { gap: 0 13px; margin-top: 8px; }
+  .section { padding-block: 19px; gap: 10px; }
+  #research .research-themes { grid-template-columns: minmax(0,1fr); }
+  #publications .publication-group { grid-template-columns: minmax(0,1fr); gap: 10px; padding: 11px; }
+  #publications .publication-group > .publication-figure { width: min(100%, 208px); }
+}
+@media print {
+  body { background: #fff; }
+  .bio-photo { box-shadow: none; }
+  #publications .publication-group { break-inside: avoid; border-color: #ddd; }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -61,8 +159,8 @@
 <h2>Research Interests</h2>
 <div class="section-body">
 <ul class="research-themes">
-<li><p><strong>Network Optimization and Learning:</strong> Design and analysis of scheduling, routing, and resource allocation algorithms for real-time synchronization in networked systems.</p></li>
-<li><p><strong>Embedded Intelligent Systems:</strong> Embedded sensing and control; IoT/XR systems; AI-assisted sensing and adaptive interaction.</p></li>
+<li><p><strong>Network Optimization and Learning</strong> Design and analysis of scheduling, routing, and resource allocation algorithms for real-time synchronization in networked systems.</p></li>
+<li><p><strong>Embedded Intelligent Systems</strong> Embedded sensing and control; IoT/XR systems; AI-assisted sensing and adaptive interaction.</p></li>
 </ul>
 </div>
 </section>
@@ -87,7 +185,7 @@
 </figure>
 <div class="publication-details"><ol class="publication-list"><li class="publication">
 <p class="paper-title">Learning from Drops: Online Deadline-Aware Scheduling for <span class="title-end">Multi-user Synchronization.</span></p>
-<p class="paper-citation"><strong>Xuan Wang</strong>, Ying Sun, and Bin Li. <span class="venue">IEEE INFOCOM 2027 (accepted) &middot; 16.8% acceptance rate</span></p>
+<p class="paper-citation"><strong>Xuan Wang</strong>, Ying Sun, and Bin Li. <span class="venue">IEEE INFOCOM 2027 &middot; 16.8% acceptance rate</span></p>
 </li></ol></div>
 </div>
 <div class="publication-group">
@@ -98,7 +196,7 @@
 </figure>
 <div class="publication-details"><ol class="publication-list"><li class="publication">
 <p class="paper-title">Synchronization-Aware Multi-Destination Routing: When Shortest Paths Are <span class="title-end">Not Enough.</span></p>
-<p class="paper-citation"><strong>Xuan Wang</strong>, Ying Sun, Atilla Eryilmaz, and Bin Li. <span class="venue">IEEE INFOCOM 2027 (accepted) &middot; 16.8% acceptance rate</span></p>
+<p class="paper-citation"><strong>Xuan Wang</strong>, Ying Sun, Atilla Eryilmaz, and Bin Li. <span class="venue">IEEE INFOCOM 2027 &middot; 16.8% acceptance rate</span></p>
 </li></ol></div>
 </div>
 <div class="publication-group"><figure class="publication-figure"><a aria-label="Open full-size synchronization figure" href="assets/projects/infocom-ton-overview.png"><img alt="Latency compensation reduces differences in content arrival times across users." height="596" loading="lazy" src="assets/projects/infocom-ton-overview.png" width="1513"/></a></figure><div class="publication-details"><ol class="publication-list"><li class="publication">
