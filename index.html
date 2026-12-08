@@ -14,6 +14,25 @@
 .intro-copy { min-width: 0; }
 #projects, #service { margin-top: 10px; padding-top: 24px; }
 .intro-copy .intro-text { margin-bottom: 0; }
+.news-item { display: flex; align-items: baseline; gap: 8px; margin: 0; }
+.news-icon { flex: none; font-size: .9375rem; }
+.news-item a { font-weight: 600; }
+.intro-nav { margin-top: 8px; gap: 2px 18px; }
+#research, #news, #publications, #projects, #infocom-2027 { scroll-margin-top: 16px; }
+.publication-details .paper-title { font-size: 1.0625rem; line-height: 1.45; }
+.publication-details .paper-citation { font-size: 1rem; line-height: 1.55; }
+#publications .paper-title, #projects .project h3 { text-wrap: balance; }
+.title-end { display: inline-block; max-inline-size: 100%; overflow-wrap: anywhere; }
+.project-grid .project-link { display: inline-block; margin-top: 2px; text-decoration: underline; text-underline-offset: 2px; }
+/* Match the shared 3:2 project frame and crop only the HD clip's narrow side borders. */
+#proact .project-media > video { width: calc(95.55% - 1px); margin-inline: auto; object-fit: cover; object-position: center; }
+@media screen and (min-width: 901px) {
+  main, footer { max-width: 1160px; }
+  .project-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media screen and (min-width: 601px) and (max-width: 900px) {
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media screen and (max-width: 600px) {
   .intro { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .bio-photo { width: 120px; }
@@ -22,7 +41,6 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<!-- Separate version without the firefighter training project. -->
 <main id="main">
 <section id="about" class="intro">
 <img class="bio-photo" src="assets/xuan-wang-bio.jpg" alt="Portrait of Xuan Wang" width="448" height="560" fetchpriority="high">
@@ -31,6 +49,12 @@
 <div class="intro-heading"><h1>Xuan Wang</h1><span class="intro-links"><a href="https://scholar.google.com/citations?user=Y37jgJQAAAAJ&amp;hl=en">Google Scholar</a> <span aria-hidden="true">|</span> <a class="intro-email" href="mailto:xuanwang@psu.edu">Email</a></span></div>
 
 <p class="intro-text">I am a Ph.D. candidate in the School of Electrical Engineering and Computer Science at The Pennsylvania State University. I received my M.Eng. in Control Science and Engineering from Hunan University and my B.Eng. in Automation from Fuzhou University.</p>
+<nav class="page-nav intro-nav" aria-label="Jump to homepage section">
+<a href="#research">Research</a>
+<a href="#news">News</a>
+<a href="#publications">Publications</a>
+<a href="#projects">Projects</a>
+</nav>
 </div>
 </section>
 <section id="research" class="section">
@@ -42,6 +66,12 @@
 </ul>
 </div>
 </section>
+<section id="news" class="section" aria-labelledby="news-heading">
+<h2 id="news-heading">News</h2>
+<div class="section-body">
+<p class="news-item"><span class="news-icon" aria-hidden="true">&#127881;</span><a href="#infocom-2027">Two first-author papers accepted at IEEE INFOCOM 2027!</a></p>
+</div>
+</section>
 <section id="publications" class="section">
 <h2>Publications</h2>
 <div class="section-body">
@@ -49,14 +79,14 @@
 <section aria-labelledby="networking-publications" class="publication-category">
 <h3 id="networking-publications">Networking and IoT Systems</h3>
 <div class="publication-groups">
-<div class="publication-group">
+<div class="publication-group" id="infocom-2027">
 <figure class="publication-figure">
 <a aria-label="Open full-size Learning from Drops figure" href="assets/projects/infocom-2027-learning-from-drops.webp">
 <img alt="Streaming diagram comparing delivery and drops at deadlines with and without latency compensation." width="1450" height="594" loading="lazy" src="assets/projects/infocom-2027-learning-from-drops.webp">
 </a>
 </figure>
 <div class="publication-details"><ol class="publication-list"><li class="publication">
-<p class="paper-title">Learning from Drops: Online Deadline-Aware Scheduling for Multi-user Synchronization.</p>
+<p class="paper-title">Learning from Drops: Online Deadline-Aware Scheduling for <span class="title-end">Multi-user Synchronization.</span></p>
 <p class="paper-citation"><strong>Xuan Wang</strong>, Ying Sun, and Bin Li. <span class="venue">IEEE INFOCOM 2027 (accepted) &middot; 16.8% acceptance rate</span></p>
 </li></ol></div>
 </div>
@@ -67,24 +97,24 @@
 </a>
 </figure>
 <div class="publication-details"><ol class="publication-list"><li class="publication">
-<p class="paper-title">Synchronization-Aware Multi-Destination Routing: When Shortest Paths Are Not Enough.</p>
+<p class="paper-title">Synchronization-Aware Multi-Destination Routing: When Shortest Paths Are <span class="title-end">Not Enough.</span></p>
 <p class="paper-citation"><strong>Xuan Wang</strong>, Ying Sun, Atilla Eryilmaz, and Bin Li. <span class="venue">IEEE INFOCOM 2027 (accepted) &middot; 16.8% acceptance rate</span></p>
 </li></ol></div>
 </div>
 <div class="publication-group"><figure class="publication-figure"><a aria-label="Open full-size synchronization figure" href="assets/projects/infocom-ton-overview.png"><img alt="Latency compensation reduces differences in content arrival times across users." height="596" loading="lazy" src="assets/projects/infocom-ton-overview.png" width="1513"/></a></figure><div class="publication-details"><ol class="publication-list"><li class="publication">
-<p class="paper-title"><a href="https://doi.org/10.1109/TON.2026.3744995">Clock-Free Stochastic Scheduling for Real-Time Synchronized Content Delivery.</a></p>
+<p class="paper-title"><a href="https://doi.org/10.1109/TON.2026.3744995">Clock-Free Stochastic Scheduling for Real-Time Synchronized <span class="title-end">Content Delivery.</span></a></p>
 <p class="paper-citation"><strong>Xuan Wang</strong>, Xiaoyi Wu, Ying Sun, Atilla Eryilmaz, and Bin Li. <span class="venue">IEEE Transactions on Networking, 2026</span></p>
 </li>
 <li class="publication">
-<p class="paper-title"><a href="https://doi.org/10.1109/INFOCOM55648.2025.11044596">Optimal Real-Time Synchronized Scheduling for Collaborative Content Delivery.</a></p>
+<p class="paper-title"><a href="https://doi.org/10.1109/INFOCOM55648.2025.11044596">Optimal Real-Time Synchronized Scheduling for Collaborative <span class="title-end">Content Delivery.</span></a></p>
 <p class="paper-citation"><strong>Xuan Wang</strong>, Xiaoyi Wu, Ying Sun, Atilla Eryilmaz, and Bin Li. <span class="venue">IEEE INFOCOM 2025 &middot; 18.6% acceptance rate <a class="paper-link" href="https://doi.org/10.1109/INFOCOM55648.2025.11044596">DOI</a></span></p>
 </li></ol></div></div>
 <div class="publication-group"><figure class="publication-figure"><a aria-label="Open full-size synchronization figure" href="assets/projects/wiopt-overview.png"><img alt="Bandwidth allocation system for real-time synchronized streaming." height="2304" loading="lazy" src="assets/projects/wiopt-overview.png" width="4427"/></a></figure><div class="publication-details"><ol class="publication-list"><li class="publication">
-<p class="paper-title"><a href="https://doi.org/10.23919/WIOPT71098.2026.11568231">Structure-Informed Online Bandwidth Allocation for Heterogeneous Real-Time Synchronized Streaming.</a></p>
+<p class="paper-title"><a href="https://doi.org/10.23919/WIOPT71098.2026.11568231">Structure-Informed Online Bandwidth Allocation for Heterogeneous Real-Time <span class="title-end">Synchronized Streaming.</span></a></p>
 <p class="paper-citation"><strong>Xuan Wang</strong>, Ying Sun, Atilla Eryilmaz, and Bin Li. <span class="venue">WiOpt 2026 <a class="paper-link" href="https://doi.org/10.23919/WIOPT71098.2026.11568231">DOI</a></span></p>
 </li></ol></div></div>
 <div class="publication-group"><figure class="publication-figure"><a aria-label="Open full-size figure" href="assets/projects/aimnet-overview.png"><img alt="AIMNET gas sensing and digital twin overview." height="769" loading="lazy" src="assets/projects/aimnet-overview.png" width="2048"/></a></figure><div class="publication-details"><ol class="publication-list"><li class="publication">
-<p class="paper-title"><a href="https://doi.org/10.1109/MIOT.2025.3638271">AIMNET: An IoT-Empowered Digital Twin for Continuous Gas Emission Monitoring and Early Hazard Detection.</a></p>
+<p class="paper-title"><a href="https://doi.org/10.1109/MIOT.2025.3638271">AIMNET: An IoT-Empowered Digital Twin for Continuous Gas Emission Monitoring and Early <span class="title-end">Hazard Detection.</span></a></p>
 <p class="paper-citation">Zifan Zhou*, <strong>Xuan Wang</strong>*, Yang Yan, Lkhanaajav Mijiddorj, Yu Ding, Tyler Beringer, Parisa Masnadi Khiabani, Wolfgang G. Jentner, Xiao-Ming Hu, Chenghao Wang, Bryan M. Carroll, Ming Xue, David Ebert, Bin Li, and Binbin Weng. <span class="venue">IEEE Internet of Things Magazine, 2026 <a class="paper-link" href="https://doi.org/10.1109/MIOT.2025.3638271">DOI</a></span></p>
 </li></ol><p class="paper-context">IoT sensing and digital twin modeling for large-scale methane emission monitoring.</p>
 </div></div></div>
@@ -93,11 +123,11 @@
 <h3 id="image-analysis-publications">Image Analysis and Machine Learning</h3>
 <div class="publication-groups">
 <div class="publication-group"><figure class="publication-figure"><a aria-label="Open full-size figure" href="assets/projects/industrial-image-overview.png"><img alt="Pipeline for lightweight classification of sintered surfaces." height="794" loading="lazy" src="assets/projects/industrial-image-overview.png" width="1674"/></a></figure><div class="publication-details"><ol class="publication-list"><li class="publication">
-<p class="paper-title"><a href="https://doi.org/10.1109/TIM.2022.3204074">A Novel Automatic Classification Method Based on the Hybrid Lightweight Shunt Network for Sintered Surfaces.</a></p>
+<p class="paper-title"><a href="https://doi.org/10.1109/TIM.2022.3204074">A Novel Automatic Classification Method Based on the Hybrid Lightweight Shunt Network for <span class="title-end">Sintered Surfaces.</span></a></p>
 <p class="paper-citation">Jiawang Fan, Min Liu, <strong>Xuan Wang</strong>, Jiazheng Wang, He Wen, and Yaonan Wang. <span class="venue">IEEE Transactions on Instrumentation and Measurement, 2022 <a class="paper-link" href="https://doi.org/10.1109/TIM.2022.3204074">DOI</a></span></p>
 </li></ol></div></div>
 <div class="publication-group"><figure class="publication-figure"><a aria-label="Open full-size figure" href="assets/projects/neuron-centerline-overview.png"><img alt="Neuron centerline extraction pipeline and tubular flux model." height="707" loading="lazy" src="assets/projects/neuron-centerline-overview.png" width="1743"/></a></figure><div class="publication-details"><ol class="publication-list"><li class="publication">
-<p class="paper-title"><a href="https://doi.org/10.1109/TMI.2021.3130987">A 3D Tubular Flux Model for Centerline Extraction in Neuron Volumetric Images.</a></p>
+<p class="paper-title"><a href="https://doi.org/10.1109/TMI.2021.3130987">A 3D Tubular Flux Model for Centerline Extraction in Neuron <span class="title-end">Volumetric Images.</span></a></p>
 <p class="paper-citation"><strong>Xuan Wang</strong>, Min Liu, Yaonan Wang, Jiawang Fan, and Erik Meijering. <span class="venue">IEEE Transactions on Medical Imaging, 2022 <a class="paper-link" href="https://doi.org/10.1109/TMI.2021.3130987">DOI</a></span></p>
 </li></ol></div></div>
 </div>
@@ -110,8 +140,20 @@
 <figure class="publication-figure">
 <a href="assets/projects/aimnet-hardware.jpg" aria-label="Open full-size AIMNET hardware figure"><img src="assets/projects/aimnet-hardware.jpg" alt="AIMNET gas sensing hardware showing the Feather M0 controller, SIM7070G cellular modem and antenna, SIM card slots, NDIR gas sensor, and power system." loading="lazy" width="767" height="496"></a>
 </figure>
-<div><h3>AIMNET: IoT gas sensing network</h3>
+<div><h3>AIMNET: IoT gas <span class="title-end">sensing network</span></h3>
 <p>Developed and integrated Arduino-based sensing nodes with SIM7070G cellular modules and MQTT messaging for a DOE-funded, large-scale gas monitoring network.</p>
+</div>
+</article>
+<article class="project project-with-media embedded-project" id="proact">
+<div class="project-media">
+<video id="proact-demo" controls muted loop playsinline preload="none" poster="assets/projects/firefighter-poster-hd.jpg" aria-label="ProACT demo showing a virtual reality firefighter training scenario" width="1040" height="720">
+<source src="assets/projects/firefighter-preview-hd.mp4" type="video/mp4">
+<a href="assets/projects/firefighter-preview-hd.mp4">Open the ProACT demo</a>
+</video>
+</div>
+<div><h3>ProACT: Adaptive VR <span class="title-end">firefighter training</span></h3>
+<p>A VR training system that adjusts scenario difficulty in response to trainee performance.</p>
+<p><a class="project-link" href="https://arxiv.org/abs/2610.38117">arXiv preprint</a></p>
 </div>
 </article>
 <article class="project project-with-media embedded-project">
@@ -119,7 +161,7 @@
 <a href="assets/projects/rehabilitation-system.png" aria-label="Open full-size rehabilitation system figure"><img src="assets/projects/rehabilitation-system.png" alt="Rehabilitation system illustration connected to close-up views of the custom PCB design and assembled controller hardware." loading="lazy" width="796" height="570"></a>
 <figcaption>Rehabilitation system, custom PCB design, and assembled hardware.</figcaption>
 </figure>
-<div><h3>Cervical rehabilitation system</h3>
+<div><h3>Cervical <span class="title-end">rehabilitation system</span></h3>
 <p>Developed an STM32 controller for motion sensing and training feedback, including sensor integration, PCB design, board assembly, and firmware.</p>
 </div>
 </article>
@@ -127,7 +169,7 @@
 <div class="project-media">
 <img id="semg-demo" src="assets/projects/semg-control.gif" alt="Animated demonstration of wearable sEMG sensing controlling a robotic hand." loading="lazy" width="426" height="240">
 </div>
-<div><h3>sEMG-based robotic hand control</h3>
+<div><h3>sEMG-based robotic <span class="title-end">hand control</span></h3>
 <p>Integrated wearable surface electromyography (sEMG) sensing with robotic hand control.</p>
 </div>
 </article>
@@ -162,5 +204,44 @@
 </section>
 </main><footer><p>Xuan Wang · State College, Pennsylvania</p>
 <a href="mailto:xuanwang@psu.edu">Email</a></footer>
-</body></html>
+<script id="proact-autoplay">
+(() => {
+  const video = document.getElementById('proact-demo');
+  if (!video) return;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const threshold = 0.15;
+  const hasObserver = typeof window.IntersectionObserver === 'function';
+  let visible = !hasObserver;
+  let manuallyPaused = false;
+  let pausedByPage = false;
 
+  video.muted = true;
+  const sync = () => {
+    if (visible && !document.hidden && !motion.matches) {
+      if (!manuallyPaused && video.paused) video.play().catch(() => {});
+    } else if (!video.paused) {
+      pausedByPage = true;
+      video.pause();
+    }
+  };
+
+  video.addEventListener('play', () => { manuallyPaused = false; });
+  video.addEventListener('pause', () => {
+    if (!pausedByPage) manuallyPaused = true;
+    pausedByPage = false;
+  });
+  document.addEventListener('visibilitychange', sync);
+  if (motion.addEventListener) motion.addEventListener('change', sync);
+  else if (motion.addListener) motion.addListener(sync);
+
+  if (hasObserver) {
+    new window.IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= threshold;
+      sync();
+    }, { threshold }).observe(video);
+  } else {
+    sync();
+  }
+})();
+</script>
+</body></html>
